@@ -1,0 +1,10 @@
+Feature,NVIDIA L40S,NVIDIA RTX 6000 Ada
+Architecture,Ada Lovelace (AD102),Ada Lovelace (AD102)
+CUDA / Tensor Cores,"18,176 CUDA / 568 Tensor","18,176 CUDA / 568 Tensor"
+VRAM,48 GB GDDR6 with ECC,48 GB GDDR6 with ECC
+Memory Bandwidth,864 GB/s,768 GB/s (slightly lower bus tuning)
+Cooling,Passive (requires high-airflow server chassis),Active (integrated blower fan)
+Max Power Draw,350 W 20,300 W 34
+Power Connector,EPS 8-pin (Server),1x 16-pin PCIe (ATX 3.0) 34
+NVLink Support,No 1,No 13
+vGPU / Multi-tenant,Fully supported (NVIDIA vGPU licensed),Limited / Workstation-focused
