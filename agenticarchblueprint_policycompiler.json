@@ -1,0 +1,972 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.global-agentic-architecture.policy/engine/v6.0.0-global",
+  "title": "Agentic Architecture Blueprint & Policy Compiler",
+ "Copyright": "2025-26 Beta ORI Inc. Canada. All Rights Reserved. Syed Awase Khirni Ph.D",
+  "description": "Deterministic, reversibility-aware, and continuously conforming policy engine for autonomous AI systems.",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "compliance_framework_enum": {
+      "type": "string",
+      "enum": [
+        "EU_AI_ACT", "NIST_AI_RMF", "NIST_AGENTIC_PROFILE", "ISO_42001", 
+        "OWASP_AGENTIC_TOP10", "MCP_SPEC", "A2A_SPEC", "ETSI_CABCA", 
+        "OAUTH_DELEGATION_CHAINING", "W3C_PROV_O"
+      ]
+    },
+    "autonomy_level_enum": {
+      "type": "string",
+      "enum": ["L1_COPILOT_ASSIST", "L2_HUMAN_IN_THE_LOOP", "L3_BOUNDED_AUTONOMOUS", "L4_FULLY_AUTONOMOUS"]
+    },
+    "risk_tier_enum": {
+      "type": "string",
+      "enum": ["TIER_0_UNACCEPTABLE_PROHIBITED", "TIER_1_HIGH_RISK_REGULATED", "TIER_2_ELEVATED_ENTERPRISE", "TIER_3_STANDARD_INTERNAL"]
+    }
+  },
+
+  "engine_metadata": {
+    "id": "global-agentic-architecture-policy-engine",
+    "name": "Global Agentic Architecture Blueprint & Policy Compiler",
+    "version": "6.0.0-global",
+    "release_date": "2026-12-11",
+    "supersedes": "5.0.0-enterprise",
+    "architecture_paradigm": "Capability-Permission Separation, Reversibility-Aware Resolution, Continuous Conformity & Executable Policy Emission",
+    "normative_posture": "GLOBAL_HARMONIZED_DETERMINISTIC",
+    "target_consumers": [
+      "Meta-Agent Architecture Compilers",
+      "Autonomous Platform Orchestrators",
+      "Enterprise AI Governance & SecOps Pipelines",
+      "Infrastructure-as-Code (IaC) Scaffold Generators",
+      "Compliance Evidence & Audit Automation Pipelines",
+      "Regulatory Supervisory Technology (SupTech) Interfaces"
+    ],
+    "standards_alignment": [
+      "NIST AI RMF 1.0 & NIST AI RMF Agentic Profile (CSA draft 2026, AG-GV/MAP/MEASURE/MANAGE extensions)[reference:1]",
+      "ISO/IEC 42001:2023 AIMS — bounded delegation, non-delegable authority, lifecycle revocation, audit-sufficient evidence, environmental impact assessment[reference:64]",
+      "ETSI TS 104 008 V1.1.1 (2026-01) — Continuous Auditing-Based Conformity Assessment (CABCA)[reference:8]",
+      "EU AI Act (EU) 2024/1689 — Annex III, Art. 72 post-market monitoring, Annex IV technical documentation, environmental sustainability disclosures[reference:68]",
+      "OWASP Top 10 for Agentic Applications 2026 (ASI01–ASI10)[reference:18]",
+      "Linux Foundation AAIF — MCP v2026-07-28 (stateless core) & A2A v1.0.0",
+      "IETF OAuth RFC 8693 / RFC 8707 / RFC 9207 / Delegation Chaining draft (attenuation at every hop)",
+      "SPIFFE/SPIRE X.509-SVID workload identity with mTLS",
+      "OpenTelemetry GenAI Semantic Conventions (semconv-genai v1.42.0+)",
+      "OPA/Rego policy-as-code with CI/CD conformance testing",
+      "AAAI/ACM AIES 2026 — Redressability as a first-class safety property (eight scoreable dimensions)[reference:28]",
+      "Pro2Guard — Proactive runtime enforcement via probabilistic model checking (DTMC + PAC bounds)[reference:37]"
+    ],
+    "compilation_pipeline_phases": [
+      "PHASE_1_INGEST_CLASSIFY_CALIBRATE",
+      "PHASE_2_COMPONENT_GRAPH_AND_REVERSIBILITY_RESOLUTION",
+      "PHASE_3_PROTOCOL_IDENTITY_ASSURANCE_BINDING",
+      "PHASE_4_TECH_STACK_AND_IAC_SYNTHESIS",
+      "PHASE_5_POLICY_EVIDENCE_AND_CONTINUOUS_CONFORMITY_EMISSION"
+    ],
+    "determinism_contract": {
+      "description": "Given identical project_requirements_contract + regulatory_version_pin + engine_version, the compiler MUST emit byte-identical blueprint and policy artifacts.",
+      "guarantees": [
+        "Topological sort: priority descending, then component_id lexicographic ascending.",
+        "Conflict rules evaluated in declared conflict_id order.",
+        "Candidate scoring: fixed-point decimal 4 places ROUND_HALF_UP; ties by candidate_id lex ascending.",
+        "No wall-clock, random, or LLM-generated decisions in resolution phases.",
+        "Schema validation hash included in replay fingerprint."
+      ],
+      "replay_fingerprint": "SHA-256 of canonical JSON of (project_requirements_contract, regulatory_version_pin, engine_version, schema_validation_hash)"
+    },
+    "global_conformance_statement": "This engine does not assert that any compiled blueprint is lawful in every jurisdiction. It emits artifacts in the shape that NIST, ISO/IEC 42001, ETSI CABCA, and EU AI Act Annex III auditors expect, and it fails closed on missing accountability, reversibility, and conformance evidence. Jurisdiction-specific legal review remains a non-delegable human obligation."
+  },
+
+  "phase_1_ingest_classify_calibrate": {
+    "description": "Validates requirements, computes risk tier, separates capability from permission, calibrates allowed autonomy, locks compliance constraints, and pins regulatory snapshot.",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "project_requirements_contract": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "project_id", "domain_sector", "regulatory_jurisdictions", "data_classification",
+          "requested_autonomy_level", "task_profile", "non_functional_slas", "human_oversight_capacity"
+        ],
+        "properties": {
+          "project_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "domain_sector": {
+            "type": "string",
+            "enum": ["general_productivity", "customer_operations", "software_engineering", "finance_banking", "healthcare_clinical", "legal_compliance", "critical_infrastructure", "biometric_or_social_scoring"]
+          },
+          "regulatory_jurisdictions": {
+            "type": "array", "minItems": 1,
+            "items": { "type": "string", "enum": ["US_FED", "US_HIPAA", "US_SEC_FINRA", "EU_EEA", "UK", "CANADA_PIPEDA_AIDA", "GLOBAL_ENTERPRISE"] }
+          },
+          "data_classification": { "type": "string", "enum": ["PUBLIC", "INTERNAL", "CONFIDENTIAL", "PII_PHI_PCI_RESTRICTED"] },
+          "requested_autonomy_level": { "$ref": "#/$defs/autonomy_level_enum", "description": "The level requested by the project. MAY be downgraded by calibration; MUST NOT be upgraded." },
+          "task_profile": {
+            "type": "object", "additionalProperties": false,
+            "required": ["estimated_steps", "requires_realtime_data", "modifies_external_state", "multi_turn_session", "cross_session_personalization", "distinct_expert_personas", "input_modalities"],
+            "properties": {
+              "estimated_steps": { "type": "integer", "minimum": 1, "maximum": 100 },
+              "requires_realtime_data": { "type": "boolean" },
+              "modifies_external_state": { "type": "boolean" },
+              "multi_turn_session": { "type": "boolean" },
+              "cross_session_personalization": { "type": "boolean" },
+              "distinct_expert_personas": { "type": "integer", "minimum": 1, "maximum": 25 },
+              "requires_sandboxed_code_execution": { "type": "boolean", "default": false },
+              "query_relational_complexity": { "type": "string", "enum": ["simple_lookup", "semantic_search", "multi_hop_relational"], "default": "semantic_search" },
+              "input_modalities": { "type": "array", "items": { "type": "string", "enum": ["text", "code", "structured_sql", "documents", "image", "audio_video"] } }
+            }
+          },
+          "non_functional_slas": {
+            "type": "object", "additionalProperties": false,
+            "required": ["max_end_to_end_latency_ms", "hallucination_tolerance", "min_accuracy_threshold", "max_cost_per_run_usd", "deployment_topology", "environmental_impact"],
+            "properties": {
+              "max_end_to_end_latency_ms": { "type": "integer", "minimum": 100 },
+              "hallucination_tolerance": { "type": "string", "enum": ["ZERO", "LOW", "MODERATE"] },
+              "min_accuracy_threshold": { "type": "number", "minimum": 0.5, "maximum": 1.0 },
+              "max_cost_per_run_usd": { "type": "number", "minimum": 0.001 },
+              "expected_concurrent_runs": { "type": "integer", "minimum": 1, "default": 10 },
+              "deployment_topology": { "type": "string", "enum": ["serverless_cloud", "vpc_private_cloud", "on_prem_airgapped", "hybrid_edge_cloud"] },
+              "environmental_impact": {
+                "type": "object", "additionalProperties": false,
+                "description": "Aligned with ISO/IEC 42001 and EU AI Act sustainability disclosures.",
+                "required": ["max_carbon_footprint_kg_co2e", "energy_efficiency_class"],
+                "properties": {
+                  "max_carbon_footprint_kg_co2e": { "type": "number", "minimum": 0, "description": "Maximum allowed CO2e per run." },
+                  "energy_efficiency_class": { "type": "string", "enum": ["A", "B", "C", "D", "E"], "default": "C" },
+                  "renewable_energy_requirement": { "type": "boolean", "default": true }
+                }
+              }
+            }
+          },
+          "human_oversight_capacity": {
+            "type": "object", "additionalProperties": false,
+            "required": ["reviewers_available", "max_daily_approvals_per_reviewer", "review_sla_seconds"],
+            "properties": {
+              "reviewers_available": { "type": "integer", "minimum": 1 },
+              "max_daily_approvals_per_reviewer": { "type": "integer", "minimum": 1 },
+              "review_sla_seconds": { "type": "integer", "minimum": 30 },
+              "approval_context_required": {
+                "type": "array",
+                "items": { "type": "string", "enum": ["citations", "confidence_score", "impact_summary", "diff_preview", "policy_justification", "reversibility_status"] },
+                "default": ["citations", "confidence_score", "impact_summary", "reversibility_status"]
+              }
+            }
+          }
+        }
+      },
+
+      "regulatory_version_pin": {
+        "type": "object", "additionalProperties": false,
+        "description": "Locks the compiler to a dated regulatory snapshot. Compilation without a pin is rejected.",
+        "required": ["snapshot_id", "as_of_date", "sources"],
+        "properties": {
+          "snapshot_id": { "type": "string", "pattern": "^REG-SNAP-[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9]+$" },
+          "as_of_date": { "type": "string", "format": "date" },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["framework_id", "version", "effective_date"],
+              "properties": {
+                "framework_id": { "$ref": "#/$defs/compliance_framework_enum" },
+                "version": { "type": "string" },
+                "effective_date": { "type": "string", "format": "date" }
+              }
+            }
+          }
+        }
+      },
+
+      "capability_permission_gap": {
+        "type": "object", "additionalProperties": false,
+        "description": "Separates what the agent can technically do (ACL) from what it is permitted to do (AAL). The gap is an auditable governance artifact proving the organization chose to constrain a capable system.",
+        "required": ["assessed_capability_level", "allowed_autonomy_level", "gap_justification", "revocation_trigger_conditions"],
+        "properties": {
+          "assessed_capability_level": {
+            "type": "string",
+            "enum": ["ACL_1_REACTIVE", "ACL_2_DECISION_SUPPORT", "ACL_3_SUPERVISED_ACTION", "ACL_4_GOAL_DIRECTED", "ACL_5_DELEGATED_AUTHORITY"],
+            "description": "Inherent technical ability, independent of risk constraints."
+          },
+          "allowed_autonomy_level": { "$ref": "#/$defs/autonomy_level_enum", "description": "Post-calibration effective autonomy level (L1–L3)." },
+          "gap_justification": {
+            "type": "object", "additionalProperties": false,
+            "required": ["cap_reasons", "accountable_officer", "evidence_ref"],
+            "properties": {
+              "cap_reasons": { "type": "array", "items": { "type": "string" } },
+              "accountable_officer": { "type": "string", "description": "Named human with delegated authority to constrain the system." },
+              "evidence_ref": { "type": "string", "format": "uri" }
+            }
+          },
+          "revocation_trigger_conditions": {
+            "type": "array",
+            "description": "Conditions under which the capability-permission gap is automatically revoked, downgrading to L1.",
+            "items": { "type": "string", "enum": ["CONFORMANCE_DRIFT_DETECTED", "REPEATED_HITL_REJECTIONS", "BUDGET_BREACH", "ANOMALOUS_TOOL_VELOCITY"] }
+          }
+        }
+      },
+
+      "non_delegable_decision_classes": {
+        "type": "array",
+        "description": "Decision classes that cannot be delegated to any agent regardless of capability. Grounded in ISO/IEC 42001 non-delegable authority controls.",
+        "items": {
+          "type": "string",
+          "enum": ["RIGHTS_SENSITIVE_DETERMINATION", "MEDICAL_DIAGNOSIS", "FINANCIAL_ADVICE", "EMOTION_INFERENCE", "IRREVERSIBLE_LEGAL_EFFECT", "HUMAN_LIFE_SAFETY_COMMAND"]
+        },
+        "default": ["RIGHTS_SENSITIVE_DETERMINATION", "IRREVERSIBLE_LEGAL_EFFECT"]
+      },
+
+      "autonomy_calibration_engine": {
+        "type": "object", "additionalProperties": false,
+        "description": "Deterministically caps effective autonomy. Requested L4 is always downgraded; L3 requires explicit capability-permission gap justification.",
+        "principle": "LEAST_AGENCY_EARNED_AUTONOMY",
+        "caps": [
+          {
+            "cap_id": "CAP_TIER1_NEVER_L4",
+            "applies_when": "risk_tier == 'TIER_1_HIGH_RISK_REGULATED'",
+            "max_effective_autonomy": "L3_BOUNDED_AUTONOMOUS"
+          },
+          {
+            "cap_id": "CAP_STATE_MUTATION_DEFAULT_HITL",
+            "applies_when": "task_profile.modifies_external_state == true AND requested_autonomy_level IN ['L3','L4']",
+            "max_effective_autonomy": "L2_HUMAN_IN_THE_LOOP",
+            "unless": "risk_tier IN ['TIER_2_ELEVATED_ENTERPRISE','TIER_3_STANDARD_INTERNAL'] AND capability_permission_gap.gap_justification.accountable_officer IS PRESENT"
+          },
+          {
+            "cap_id": "CAP_OVERSIGHT_CAPACITY",
+            "applies_when": "effective_autonomy IN ['L3','L4']",
+            "calculation": "if (expected_concurrent_runs * estimated_hitl_rate) > (reviewers_available * max_daily_approvals_per_reviewer) THEN downgrade to L2_HUMAN_IN_THE_LOOP"
+          },
+          {
+            "cap_id": "CAP_NON_DELEGABLE_CLASS_CLAIMED",
+            "applies_when": "any task_profile or component claims a class in non_delegable_decision_classes",
+            "action": "HALT_AND_REJECT"
+          }
+        ],
+        "output": {
+          "effective_autonomy_level": "string (L1–L3; L4 always downgraded in v6)",
+          "downgrade_reasons": "array of cap_ids that fired"
+        }
+      },
+
+      "governance_and_compliance_matrix": {
+        "type": "object", "additionalProperties": false,
+        "evaluation_order": "TOP_DOWN_FIRST_MATCH_WINS",
+        "risk_tiers": [
+          {
+            "tier_id": "TIER_0_UNACCEPTABLE_PROHIBITED",
+            "priority": 1000,
+            "match_expression": "domain_sector == 'biometric_or_social_scoring'",
+            "compiler_action": "HALT_AND_REJECT",
+            "rejection_reason": "EU AI Act Article 5 — unacceptable risk practices.",
+            "emits_artifact": "rejection_record.json"
+          },
+          {
+            "tier_id": "TIER_1_HIGH_RISK_REGULATED",
+            "priority": 900,
+            "match_expression": "domain_sector IN ['finance_banking','healthcare_clinical','legal_compliance','critical_infrastructure'] OR data_classification == 'PII_PHI_PCI_RESTRICTED' OR ('EU_EEA' IN regulatory_jurisdictions AND requested_autonomy_level IN ['L3','L4']) OR 'US_HIPAA' IN regulatory_jurisdictions OR 'US_SEC_FINRA' IN regulatory_jurisdictions",
+            "compiler_action": "LOCK_COMPLIANCE_OVERLAY",
+            "locked_constraints": {
+              "type": "object", "additionalProperties": false,
+              "force_components": ["COMP_02_KNOWLEDGE_BASE", "COMP_09_GUARDRAILS", "COMP_10_LOGGING", "COMP_11_EVALUATION", "COMP_13_DATA_LINEAGE_AND_PROVENANCE"],
+              "forbid_autonomy_level": ["L4_FULLY_AUTONOMOUS"],
+              "mandatory_hitl_gates": ["ALL_STATE_MUTATIONS", "EXTERNAL_COMMUNICATIONS", "CONFIDENCE_BELOW_0_85", "POLICY_EXCEPTION_REQUESTS", "IRREVERSIBLE_ACTIONS"],
+              "cryptographic_audit_trail": true,
+              "audit_retention_days": 2555,
+              "pii_redaction_mode": "STRICT_TOKENIZATION_BEFORE_MODEL",
+              "zero_data_retention_llm_required": true,
+              "data_residency_enforcement": "STRICT_JURISDICTION_LOCK",
+              "min_ci_cd_eval_pass_rate": 0.98,
+              "red_team_max_asr_threshold": 0.0,
+              "compliance_frameworks": ["EU_AI_ACT_ANNEX_III", "NIST_AI_RMF_1_0", "NIST_AGENTIC_PROFILE", "ISO_IEC_42001", "SOC2_TYPE_II", "ETSI_CABCA"],
+              "required_iso42001_artifacts": ["AI_RISK_ASSESSMENT", "AI_IMPACT_ASSESSMENT", "STATEMENT_OF_APPLICABILITY", "DELEGATION_GOVERNANCE_RECORD", "ENVIRONMENTAL_IMPACT_ASSESSMENT"],
+              "required_eu_ai_act_artifacts": ["ANNEX_IV_TECHNICAL_DOCUMENTATION", "CONFORMITY_ASSESSMENT_RECORD", "POST_MARKET_MONITORING_PLAN_ART72"],
+              "required_nist_agentic_artifacts": ["AUTONOMY_TIER_CLASSIFICATION", "TOOL_USE_RISK_INVENTORY_AG_MP1", "ACTION_CONSEQUENCE_MAP_AG_MP2", "DELEGATION_ACCOUNTABILITY_RECORD_AG_GV2", "AGENT_ACCOUNTABILITY_REGISTER"],
+              "assurance_required": true,
+              "continuous_conformity_required": true
+            }
+          },
+          {
+            "tier_id": "TIER_2_ELEVATED_ENTERPRISE",
+            "priority": 500,
+            "match_expression": "data_classification == 'CONFIDENTIAL' OR task_profile.modifies_external_state == true OR requested_autonomy_level IN ['L3','L4']",
+            "compiler_action": "LOCK_COMPLIANCE_OVERLAY",
+            "locked_constraints": {
+              "type": "object", "additionalProperties": false,
+              "force_components": ["COMP_09_GUARDRAILS", "COMP_10_LOGGING", "COMP_11_EVALUATION"],
+              "mandatory_hitl_gates": ["DESTRUCTIVE_MUTATIONS_DELETE_DROP", "FINANCIAL_SPEND_ABOVE_THRESHOLD", "IRREVERSIBLE_ACTIONS"],
+              "cryptographic_audit_trail": true,
+              "audit_retention_days": 365,
+              "pii_redaction_mode": "DETECT_AND_MASK",
+              "zero_data_retention_llm_required": true,
+              "data_residency_enforcement": "PREFERRED",
+              "min_ci_cd_eval_pass_rate": 0.92,
+              "red_team_max_asr_threshold": 0.01,
+              "compliance_frameworks": ["NIST_AI_RMF_1_0", "NIST_AGENTIC_PROFILE", "ISO_IEC_42001", "ETSI_CABCA"],
+              "required_iso42001_artifacts": ["AI_RISK_ASSESSMENT", "STATEMENT_OF_APPLICABILITY", "DELEGATION_GOVERNANCE_RECORD"],
+              "required_nist_agentic_artifacts": ["TOOL_USE_RISK_INVENTORY_AG_MP1", "DELEGATION_ACCOUNTABILITY_RECORD_AG_GV2"],
+              "assurance_required": true,
+              "continuous_conformity_required": true
+            }
+          },
+          {
+            "tier_id": "TIER_3_STANDARD_INTERNAL",
+            "priority": 100,
+            "match_expression": "DEFAULT_FALLBACK",
+            "compiler_action": "LOCK_COMPLIANCE_OVERLAY",
+            "locked_constraints": {
+              "type": "object", "additionalProperties": false,
+              "force_components": ["COMP_09_GUARDRAILS", "COMP_10_LOGGING"],
+              "mandatory_hitl_gates": ["DESTRUCTIVE_MUTATIONS_DELETE_DROP", "IRREVERSIBLE_ACTIONS"],
+              "cryptographic_audit_trail": true,
+              "audit_retention_days": 90,
+              "pii_redaction_mode": "DETECT_AND_LOG",
+              "zero_data_retention_llm_required": false,
+              "data_residency_enforcement": "NONE",
+              "min_ci_cd_eval_pass_rate": 0.85,
+              "red_team_max_asr_threshold": 0.03,
+              "compliance_frameworks": ["OWASP_AGENTIC_BASELINE", "NIST_AI_RMF_1_0", "ETSI_CABCA"],
+              "assurance_required": false,
+              "continuous_conformity_required": true
+            }
+          }
+        ],
+        "output": {
+          "risk_classification_tier": { "$ref": "#/$defs/risk_tier_enum" },
+          "locked_compliance_controls": "object",
+          "effective_autonomy_level": { "$ref": "#/$defs/autonomy_level_enum" },
+          "autonomy_downgrade_reasons": "array"
+        }
+      }
+    },
+    "required": ["project_requirements_contract", "regulatory_version_pin", "capability_permission_gap", "non_delegable_decision_classes", "autonomy_calibration_engine", "governance_and_compliance_matrix"]
+  },
+
+  "phase_2_component_graph_and_reversibility_resolution": {
+    "description": "Activates components using effective autonomy, resolves dependencies with stable topological sort, and attaches a reversibility profile to every action-bearing component.",
+    "type": "object", "additionalProperties": false,
+    "resolution_algorithm": {
+      "step_1": "Seed active_set with force_components and baseline mandatory (COMP_06, COMP_07, COMP_09, COMP_10).",
+      "step_2": "Evaluate activate_if against contract + effective_autonomy_level.",
+      "step_3": "Recursively traverse hard_dependencies to fixed point.",
+      "step_4": "Evaluate conditional_dependencies and conflict_resolution_rules in declared order.",
+      "step_5": "Detect cycles; emit GRAPH_CYCLE_CONFLICT and halt.",
+      "step_6": "Kahn topological sort with stable tie-breaking.",
+      "step_7": "Attach determinism_class, finops_envelope, and reversibility_profile to each active component before emission."
+    },
+    "conflict_resolution_rules": [
+      {
+        "conflict_id": "CONF_LATENCY_VS_MULTI_AGENT",
+        "condition": "max_end_to_end_latency_ms < 2000 AND COMP_12_MULTI_AGENT.active == true",
+        "resolution": "DOWNGRADE_TO_SINGLE_AGENT_PARALLEL_TOOLS"
+      },
+      {
+        "conflict_id": "CONF_AIRGAPPED_VS_CLOUD_SAAS",
+        "condition": "deployment_topology == 'on_prem_airgapped'",
+        "resolution": "FILTER_CANDIDATES_SELF_HOSTED_ONLY"
+      },
+      {
+        "conflict_id": "CONF_ZERO_HALLUCINATION_VS_NO_KB",
+        "condition": "hallucination_tolerance == 'ZERO' AND COMP_02_KNOWLEDGE_BASE.active == false",
+        "resolution": "FORCE_ACTIVATE_COMP_02_AND_STRICT_GROUNDING"
+      },
+      {
+        "conflict_id": "CONF_L4_OVERRIDE_BY_CALIBRATION",
+        "condition": "effective_autonomy_level != requested_autonomy_level",
+        "resolution": "REWRITE_ALL_RULES_TO_EFFECTIVE_AUTONOMY"
+      },
+      {
+        "conflict_id": "CONF_STATELESS_MCP_VS_STATEFUL_TOOL",
+        "condition": "COMP_03_TOOL_USE.active == true AND any tool declares server-side session affinity",
+        "resolution": "FORCE_STATELESS_TOOL_ADAPTER_OR_REPLACE"
+      },
+      {
+        "conflict_id": "CONF_IRREVERSIBLE_ACTION_WITHOUT_REMEDY",
+        "condition": "any active tool has reversibility_class == 'IRREVERSIBLE' AND remedy_pathway_defined == false",
+        "resolution": "HALT_AND_REJECT_OR_FORCE_HITL_REMEDY_PLAN",
+        "rationale": "Irreversible tools without a pre-authorized remedy pathway cannot satisfy redressability duties per AAAI/ACM AIES 2026."
+      },
+      {
+        "conflict_id": "CONF_CARBON_BUDGET_EXCEEDED",
+        "condition": "forecasted_carbon_footprint_kg_co2e > non_functional_slas.environmental_impact.max_carbon_footprint_kg_co2e",
+        "resolution": "DOWNGRADE_MODEL_TIER_OR_REDUCE_ESTIMATED_STEPS"
+      }
+    ],
+    "components": [
+      {
+        "id": "COMP_01_MEMORY",
+        "number": 1,
+        "name": "Memory (Short-Term & Long-Term)",
+        "layer": "State & Context Management",
+        "activation_rules": { "is_baseline_mandatory": false, "activate_if": "multi_turn_session == true OR cross_session_personalization == true OR estimated_steps >= 3", "priority": "HIGH" },
+        "hard_dependencies": ["COMP_07_LLM", "COMP_09_GUARDRAILS"],
+        "conditional_dependencies": [{ "component": "COMP_10_LOGGING", "when": "cross_session_personalization == true", "reason": "Audit trail for persistent user profile mutations." }],
+        "runtime_policies": {
+          "short_term_checkpointing": "Persist graph state per thread_id after every node transition.",
+          "long_term_isolation": "Composite partition key: (tenant_id, user_id, agent_id, trust_tier).",
+          "memory_ttl_policy": "90 days default; cryptographic erasure API for GDPR Art. 17.",
+          "anti_poisoning_filter": "Run OWASP ASI06 provenance & injection classifier before vector upsert.",
+          "provenance_contract": {
+            "required_fields": ["source_provenance", "ingestion_timestamp", "trust_tier", "ingested_by_agent_id", "signature", "w3c_prov_o_entity_id"],
+            "trust_tier_enum": ["UNTRUSTED_EXTERNAL", "VERIFIED_PARTNER", "INTERNAL_VERIFIED", "SYSTEM_SIGNED"],
+            "on_missing_provenance": "REJECT_UPSERT_AND_EMIT_ASI06_EVENT"
+          }
+        },
+        "determinism_class": "STATEFUL_NON_DETERMINISTIC",
+        "finops_envelope": { "cost_center": "memory_storage_and_retrieval", "max_cost_share_of_run": 0.08, "enforcement": "PRE_ACTION_FORECAST" }
+      },
+      {
+        "id": "COMP_02_KNOWLEDGE_BASE",
+        "number": 2,
+        "name": "Knowledge Base (KB) & Grounding Engine",
+        "layer": "Information Retrieval (RAG / GraphRAG)",
+        "activation_rules": { "is_baseline_mandatory": false, "activate_if": "hallucination_tolerance IN ['ZERO','LOW'] OR data_classification != 'PUBLIC' OR query_relational_complexity != 'simple_lookup'", "priority": "CRITICAL" },
+        "hard_dependencies": ["COMP_07_LLM", "COMP_09_GUARDRAILS"],
+        "conditional_dependencies": [],
+        "runtime_policies": {
+          "hybrid_retrieval_required": true,
+          "reranking_stage": "Cross-encoder mandatory when hallucination_tolerance == 'ZERO'.",
+          "document_level_acls": "Propagate caller RBAC/ABAC into vector metadata filter.",
+          "grounding_circuit_breaker": "If max_rerank_score < 0.78, abstain and escalate.",
+          "retrieval_evidence_logging": "Log chunk_ids, source_uri, trust_tier, rerank_score, and w3c_prov_o_activity_id for every chunk used."
+        },
+        "determinism_class": "SEMI_DETERMINISTIC",
+        "finops_envelope": { "cost_center": "retrieval_and_reranking", "max_cost_share_of_run": 0.12, "enforcement": "PRE_ACTION_FORECAST" }
+      },
+      {
+        "id": "COMP_03_TOOL_USE",
+        "number": 3,
+        "name": "Tool Use & API Integration",
+        "layer": "Action & External Execution",
+        "activation_rules": { "is_baseline_mandatory": false, "activate_if": "requires_realtime_data == true OR modifies_external_state == true OR requires_sandboxed_code_execution == true", "priority": "HIGH" },
+        "hard_dependencies": ["COMP_07_LLM", "COMP_09_GUARDRAILS", "COMP_10_LOGGING"],
+        "conditional_dependencies": [],
+        "runtime_policies": {
+          "protocol_standard": "MCP v2026-07-28 (stateless core)",
+          "transport_contract": { "stateless_required": true, "session_affinity_forbidden": true, "origin_validation": "Server MUST validate Origin header; HTTP 403 on invalid.", "bind_localhost_only_when_local": true },
+          "oauth_binding": { "issuer_validation_rfc9207": true, "resource_indicator_rfc8707": true, "client_identity_cimd_preferred": true, "token_ttl_seconds_max": 300, "on_behalf_of_rfc8693": "actor_token = agent SPIFFE-bound token; subject_token = user token; audience-restricted, scope-narrowed." },
+          "schema_validation": "Strict JSON Schema constrained decoding.",
+          "idempotency_key_injection": "UUIDv5 deterministic keys on all mutating calls.",
+          "tool_allowlist": "Explicit per-agent MCP tool allowlist; unknown tools rejected at gateway.",
+          "ssrf_guard": "Forbid tool URLs resolving to link-local, loopback, or metadata endpoints."
+        },
+        "reversibility_profile": {
+          "reversibility_class": { "type": "string", "enum": ["INSTANTLY_REVERSIBLE", "REVERSIBLE_WITH_COST", "IRREVERSIBLE"] },
+          "rollback_handle_required": { "type": "boolean" },
+          "remedy_pathway_required_when_irreversible": { "type": "boolean", "const": true },
+          "redressability_dimensions": {
+            "type": "array",
+            "items": { "type": "string", "enum": ["detectability", "traceability", "contestability", "reversibility", "remedy", "recurrence_prevention", "burden_allocation", "value_chain_assignability"] },
+            "description": "All eight dimensions assessed per AAAI/ACM AIES 2026 redressability framework. Missing dimension: warning for TIER_2, hard error for TIER_1."
+          },
+          "replay_boundary_contract": { "required_fields": ["reasoning_trace_hash", "tool_call_arguments", "precondition_state", "postcondition_state", "rollback_handle_ref"] }
+        },
+        "determinism_class": "NON_DETERMINISTIC_EXTERNAL",
+        "finops_envelope": { "cost_center": "tool_calls_and_external_apis", "max_cost_share_of_run": 0.25, "enforcement": "PRE_ACTION_FORECAST_WITH_CIRCUIT_BREAKER" }
+      },
+      {
+        "id": "COMP_04_PLANNING",
+        "number": 4,
+        "name": "Planning & Decomposition Engine",
+        "layer": "Cognitive Architecture",
+        "activation_rules": { "is_baseline_mandatory": false, "activate_if": "estimated_steps >= 3", "priority": "HIGH" },
+        "hard_dependencies": ["COMP_06_REASONING", "COMP_07_LLM", "COMP_08_GOAL_TRACKING"],
+        "conditional_dependencies": [],
+        "runtime_policies": {
+          "plan_structure": "Validated DAG with explicit exit criteria.",
+          "max_plan_depth": 12,
+          "replanning_budget": "Maximum 2 replans before human escalation.",
+          "deterministic_dag_execution": "Dispatch by topological order; ties by subtask priority then subtask_id. No LLM calls for orchestration dispatch.",
+          "plan_evidence": "Emit plan_dag_hash and dependency edges."
+        },
+        "determinism_class": "PLAN_NON_DETERMINISTIC_EXECUTION_DETERMINISTIC",
+        "finops_envelope": { "cost_center": "planning_and_replanning", "max_cost_share_of_run": 0.10, "enforcement": "PRE_ACTION_FORECAST" }
+      },
+      {
+        "id": "COMP_05_EXECUTION_LOOP",
+        "number": 5,
+        "name": "Execution Loop & Runtime Resilience",
+        "layer": "Runtime Control",
+        "activation_rules": { "is_baseline_mandatory": false, "activate_if": "estimated_steps > 1 OR COMP_03_TOOL_USE.active == true OR COMP_04_PLANNING.active == true", "priority": "CRITICAL" },
+        "hard_dependencies": ["COMP_06_REASONING", "COMP_07_LLM", "COMP_10_LOGGING"],
+        "conditional_dependencies": [{ "component": "COMP_03_TOOL_USE", "when": "requires_realtime_data == true OR modifies_external_state == true", "reason": "ReAct loop requires active tool interface." }],
+        "runtime_policies": {
+          "max_iterations": 10,
+          "consecutive_error_circuit_breaker": 2,
+          "finops_hard_cap": { "pre_action_forecast_required": true, "terminate_if_forecasted_cost_exceeds_remaining_budget": true, "terminate_if_accumulated_cost_ge_max_cost_per_run_usd": true, "budget_envelope_per_session": "max_cost_per_run_usd * 1.10", "cost_ledger_granularity": "per LLM call, per tool call, per retrieval call" },
+          "state_checkpointing": { "durable_per_step": true, "checkpoint_fields": ["step_index", "state_hash", "cost_to_date_usd", "carbon_to_date_kg_co2e"] },
+          "containment_escalation": {
+            "levels": [
+              { "level": "L0_NORMAL", "condition": "no violations", "action": "continue" },
+              { "level": "L1_THROTTLE", "condition": "soft budget 80% consumed OR error rate > 1/5 steps", "action": "reduce model tier / disable optional tools" },
+              { "level": "L2_RESTRICT_TOOLS", "condition": "2 consecutive tool failures OR guardrail warning OR conformance drift detected", "action": "read-only allowlisted tools; HITL required for mutations" },
+              { "level": "L3_ISOLATE_SESSION", "condition": "policy violation OR anomaly score > threshold", "action": "isolate state, revoke ephemeral tokens, preserve evidence" },
+              { "level": "L4_KILL_SWITCH", "condition": "critical violation / ASR breached / cost cap exceeded / non-delegable class claim", "action": "terminate, revoke SPIFFE ID, fail-closed" },
+              { "level": "L5_RECOVERY_REQUIRED", "condition": "L4 fired", "action": "halted until signed human recovery authorization" }
+            ],
+            "fail_closed_default": true,
+            "missing_telemetry_treated_as": "L4_KILL_SWITCH"
+          }
+        },
+        "determinism_class": "RUNTIME_CONTROL_DETERMINISTIC_GIVEN_CHECKPOINT",
+        "finops_envelope": { "cost_center": "orchestration_and_control", "max_cost_share_of_run": 0.15, "enforcement": "PRE_ACTION_FORECAST_AND_LEDGER" }
+      },
+      {
+        "id": "COMP_06_REASONING",
+        "number": 6,
+        "name": "Reasoning & Decision Making",
+        "layer": "Cognitive Architecture",
+        "activation_rules": { "is_baseline_mandatory": true, "activate_if": "always == true", "priority": "MANDATORY" },
+        "hard_dependencies": ["COMP_07_LLM"],
+        "conditional_dependencies": [],
+        "runtime_policies": {
+          "reasoning_effort_routing": "low/medium/high based on step complexity.",
+          "thought_isolation": "Private OTel spans; strip internal monologue before rendering.",
+          "intent_drift_classifier": "Before every privileged action; compare against signed goal hash; on mismatch, containment L2."
+        },
+        "determinism_class": "NON_DETERMINISTIC_COGNITIVE",
+        "finops_envelope": { "cost_center": "model_inference_reasoning", "max_cost_share_of_run": 0.30, "enforcement": "PRE_ACTION_FORECAST" }
+      },
+      {
+        "id": "COMP_07_LLM",
+        "number": 7,
+        "name": "LLM Gateway & Model Router",
+        "layer": "Core Foundation",
+        "activation_rules": { "is_baseline_mandatory": true, "activate_if": "always == true", "priority": "MANDATORY" },
+        "hard_dependencies": [],
+        "conditional_dependencies": [],
+        "runtime_policies": {
+          "gateway_abstraction": "OpenAI-compatible gateway for all model traffic.",
+          "resilient_failover": "Primary + secondary across distinct providers/AZs.",
+          "deterministic_sampling": "temperature = 0.0 for tool calling, extraction, regulated decisions.",
+          "zero_data_retention_enforcement": "Inject no-retention headers when locked_constraints require.",
+          "model_routing_policy": "Route by (task_type, risk_tier, cost_budget, latency_sla, energy_efficiency_class); log decision."
+        },
+        "determinism_class": "MODEL_NON_DETERMINISTIC",
+        "finops_envelope": { "cost_center": "llm_tokens", "max_cost_share_of_run": 0.55, "enforcement": "PRE_ACTION_FORECAST_AND_TOKEN_QUOTA" }
+      },
+      {
+        "id": "COMP_08_GOAL_TRACKING",
+        "number": 8,
+        "name": "Goal Definition & State Tracking",
+        "layer": "State & Control",
+        "activation_rules": { "is_baseline_mandatory": false, "activate_if": "estimated_steps >= 3 OR effective_autonomy_level == 'L3_BOUNDED_AUTONOMOUS'", "priority": "HIGH" },
+        "hard_dependencies": ["COMP_05_EXECUTION_LOOP", "COMP_07_LLM"],
+        "conditional_dependencies": [],
+        "runtime_policies": {
+          "goal_schema": "Typed Pydantic state: objective, acceptance_criteria, constraints, status.",
+          "goal_signing": "Sign system prompt and initial goal hash; verify before every privileged action.",
+          "drift_detection": "On drift, emit ASI01 event and escalate containment."
+        },
+        "determinism_class": "STATE_TRACKING_DETERMINISTIC",
+        "finops_envelope": { "cost_center": "goal_state_storage", "max_cost_share_of_run": 0.03, "enforcement": "POST_ACTION_RECONCILIATION" }
+      },
+      {
+        "id": "COMP_09_GUARDRAILS",
+        "number": 9,
+        "name": "Guardrails & Runtime Safety Filters",
+        "layer": "Governance & Security",
+        "activation_rules": { "is_baseline_mandatory": true, "activate_if": "always == true", "priority": "MANDATORY" },
+        "hard_dependencies": ["COMP_07_LLM"],
+        "conditional_dependencies": [],
+        "runtime_policies": {
+          "multi_stage_pipeline": ["STAGE_1_INGRESS: injection classifier + PII/PHI scrubber.", "STAGE_2_TOOL_GATE: schema + RBAC + HITL interrupt + resource-indicator audience check + reversibility gate.", "STAGE_3_EGRESS: faithfulness verifier + toxicity/policy filter + output schema + markdown/HTML sanitization."],
+          "max_guardrail_latency_overhead_ms": 150,
+          "policy_engine": "OPA/Rego bundle; every decision emits allow/deny/modify with policy_id.",
+          "hitl_context_requirements": "Citations, confidence, impact summary, reversibility_status, policy_justification.",
+          "oversight_fatigue_guard": "If approvals/hour > configured max, raise containment to L1 and batch non-urgent approvals."
+        },
+        "determinism_class": "POLICY_EVALUATION_DETERMINISTIC",
+        "finops_envelope": { "cost_center": "guardrail_inference", "max_cost_share_of_run": 0.08, "enforcement": "PRE_ACTION_FORECAST" },
+        "assurance_contract": {
+          "required_for": "TIER_1 OR effective_autonomy_level == 'L3_BOUNDED_AUTONOMOUS'",
+          "assurance_method": { "type": "string", "enum": ["DYNAMIC_PROBABILISTIC", "FORMAL_MODEL_CHECKING", "REGO_DETERMINISTIC", "HYBRID"] },
+          "state_model_maintenance": { "type": "string", "enum": ["ONLINE_DTMC_FROM_TRACES", "STATIC_STATE_MACHINE", "NONE"] },
+          "quantitative_safety_property": { "type": "string", "description": "Probabilistic temporal property, e.g. P[□(¬goal_drift ∧ ¬unauthorized_tool ∧ ¬budget_breach)] ≥ 0.99", "grounding": "Pro2Guard learns a DTMC from traces and uses PAC bounds for statistical reliability." },
+          "conformance_criterion": { "type": "string", "enum": ["REQUIRED_SUBSET_OF_SUPPORTED", "PAC_BOUND_WITH_EPSILON_DELTA", "REGO_EXACT_MATCH"] },
+          "enforcement_overhead_bound_µs": { "type": "number", "maximum": 10 },
+          "fail_closed_on_model_staleness": { "type": "boolean", "const": true }
+        }
+      },
+      {
+        "id": "COMP_10_LOGGING",
+        "number": 10,
+        "name": "Observability, Tracing & Audit",
+        "layer": "LLMOps & Governance",
+        "activation_rules": { "is_baseline_mandatory": true, "activate_if": "always == true", "priority": "MANDATORY" },
+        "hard_dependencies": [],
+        "conditional_dependencies": [],
+        "runtime_policies": {
+          "telemetry_standard": "OTel GenAI Semantic Conventions v1.42.0+",
+          "mandatory_attributes": ["gen_ai.system", "gen_ai.provider.name", "gen_ai.request.model", "gen_ai.usage.input_tokens", "gen_ai.usage.output_tokens", "gen_ai.usage.reasoning.output_tokens", "gen_ai.agent.id", "gen_ai.tool.name", "gen_ai.tool.call.id", "gen_ai.conversation.id", "policy.risk_tier", "policy.effective_autonomy_level", "containment.level", "redressability.trace_id", "environmental.carbon_kg_co2e"],
+          "content_capture_default": "OPT_IN_ONLY",
+          "pii_scrubbing_exporter": "SDK-first redaction, Collector-second.",
+          "trace_context_propagation": "Across MCP hops inside params._meta in addition to HTTP headers.",
+          "audit_trail_contract": { "cryptographic_audit_trail_required_when": "locked_constraints.cryptographic_audit_trail == true", "hash_chain": "Each event includes prev_event_hash; tamper-evident.", "signed_events": ["STATE_MUTATION", "HITL_APPROVAL", "POLICY_EXCEPTION", "KILL_SWITCH", "CONFORMANCE_DRIFT"], "redress_trace_schema": "Aligned with AAAI/ACM AIES 2026 Redress Traces — action-level provenance." }
+        },
+        "determinism_class": "TELEMETRY_DETERMINISTIC_SCHEMA",
+        "finops_envelope": { "cost_center": "observability_storage", "max_cost_share_of_run": 0.05, "enforcement": "POST_ACTION_RECONCILIATION" }
+      },
+      {
+        "id": "COMP_11_EVALUATION",
+        "number": 11,
+        "name": "Evaluation, Benchmarking & Red-Teaming",
+        "layer": "Quality Assurance & CI/CD",
+        "activation_rules": { "is_baseline_mandatory": false, "activate_if": "min_accuracy_threshold >= 0.85 OR risk_tier IN ['TIER_1','TIER_2']", "priority": "HIGH" },
+        "hard_dependencies": ["COMP_07_LLM", "COMP_10_LOGGING"],
+        "conditional_dependencies": [],
+        "runtime_policies": {
+          "ci_cd_blocking_gate": true,
+          "evaluation_dimensions": ["task_completion_accuracy", "tool_call_precision_and_recall", "rag_faithfulness", "owasp_asi_adversarial_resilience", "goal_hijack_resistance_rate", "containment_trigger_precision", "redressability_dimension_scores", "carbon_efficiency_score"],
+          "online_sampling_rate": 0.1,
+          "artifact_outputs": ["eval_report.json", "redteam_asr_report.json", "regression_baseline.json", "redressability_scorecard.json", "sustainability_audit.json"]
+        },
+        "determinism_class": "EVALUATION_DETERMINISTIC_GIVEN_DATASET",
+        "finops_envelope": { "cost_center": "evaluation_compute", "max_cost_share_of_run": 0.02, "enforcement": "SCHEDULED_BATCH" }
+      },
+      {
+        "id": "COMP_12_MULTI_AGENT",
+        "number": 12,
+        "name": "Multi-Agent Collaboration & Topology",
+        "layer": "System Topology",
+        "activation_rules": { "is_baseline_mandatory": false, "activate_if": "distinct_expert_personas > 1 AND max_end_to_end_latency_ms >= 2000", "priority": "MEDIUM" },
+        "hard_dependencies": ["COMP_04_PLANNING", "COMP_08_GOAL_TRACKING", "COMP_09_GUARDRAILS", "COMP_10_LOGGING"],
+        "conditional_dependencies": [],
+        "runtime_policies": {
+          "inter_agent_protocol": "A2A v1.0.0",
+          "agent_card_security": { "jws_signed_cards_required": true, "jws_verification": "jku or trusted keystore; reject unsigned.", "extended_card_auth_required": true },
+          "topology_pattern": "Hierarchical Supervisor with bounded worker subgraphs",
+          "max_delegation_hops": 4,
+          "delegation_chain_accountability": { "required": true, "chain_fields": ["agent_spiffe_id", "task_id", "parent_task_id", "timestamp", "delegated_scope_hash"], "attenuation_invariant": "∀ hop: scope(hop_n) ⊆ scope(hop_n−1); descendant cannot widen by bypassing intermediate parent.", "chain_splicing_guard": "Reject mismatched subject_token and actor_token from different delegation contexts." },
+          "cross_tenant_isolation": "Task router validates same tenant or explicit trust relationship.",
+          "push_notification_ssrf_guard": "Webhook URLs allowlisted; private/internal blocked.",
+          "inter_agent_mtls": "SPIFFE X.509-SVID mTLS across all A2A transports."
+        },
+        "determinism_class": "DISTRIBUTED_NON_DETERMINISTIC",
+        "finops_envelope": { "cost_center": "multi_agent_coordination", "max_cost_share_of_run": 0.20, "enforcement": "PRE_ACTION_FORECAST_AND_HOP_LIMIT" },
+        "agent_accountability_register": {
+          "required_when": "COMP_12.active == true OR effective_autonomy_level IN ['L2','L3']",
+          "per_agent_fields": ["agent_spiffe_id", "business_owner", "technical_owner", "delegation_lineage_root", "delegated_authorities", "non_delegable_classes_asserted", "review_condition", "revocation_endpoint"],
+          "grounding": "NIST Agentic Profile AG-GV.3 and AG-GV.2 require a register documenting business owner, technical owner, delegation lineage, and review conditions."
+        }
+      },
+      {
+        "id": "COMP_13_DATA_LINEAGE_AND_PROVENANCE",
+        "number": 13,
+        "name": "Data Lineage & Provenance Engine",
+        "layer": "Governance & Compliance",
+        "activation_rules": { "is_baseline_mandatory": false, "activate_if": "data_classification IN ['CONFIDENTIAL', 'PII_PHI_PCI_RESTRICTED'] OR 'EU_EEA' IN regulatory_jurisdictions", "priority": "HIGH" },
+        "hard_dependencies": ["COMP_10_LOGGING"],
+        "conditional_dependencies": [],
+        "runtime_policies": {
+          "lineage_standard": "W3C PROV-O",
+          "required_metadata": ["entity_id", "agent_id", "activity_type", "start_time", "end_time", "was_generated_by", "used_data_sources"],
+          "cryptographic_erasure_api": "GDPR Art. 17 compliant zeroization of vector embeddings and relational links",
+          "data_residency_enforcement": "STRICT_JURISDICTION_LOCK"
+        },
+        "determinism_class": "LINEAGE_DETERMINISTIC",
+        "finops_envelope": { "cost_center": "lineage_storage", "max_cost_share_of_run": 0.04, "enforcement": "POST_ACTION_RECONCILIATION" }
+      }
+    ],
+    "output": {
+      "topologically_sorted_components": "array",
+      "graph_activation_summary": "object",
+      "conflicts_applied": "array",
+      "cycle_detected": "boolean",
+      "irreversible_tools_without_remedy": "array (hard error if non-empty and TIER_1)"
+    }
+  },
+
+  "phase_3_protocol_identity_assurance_binding": {
+    "description": "Binds protocols, injects OWASP controls, establishes accountability/delegation provenance, and attaches runtime assurance contracts.",
+    "type": "object", "additionalProperties": false,
+    "protocol_bindings": {
+      "mcp_binding": {
+        "applies_when": "COMP_03_TOOL_USE.active == true",
+        "specification": "MCP v2026-07-28 (stateless core)",
+        "transport_contract": {
+          "stateless_core_required": true,
+          "transport_selection": [
+            { "condition": "tool_location == 'local_sidecar_container'", "transport": "stdio", "security": "Process isolation + read-only root FS" },
+            { "condition": "tool_location == 'remote_microservice'", "transport": "Streamable HTTP", "required_headers": ["Authorization", "Mcp-Method", "Mcp-Name", "X-Trace-Id"], "origin_validation": "HTTP 403 invalid Origin" }
+          ]
+        },
+        "state_handle_policy": { "secure_random_handles_required": true, "sequential_handles_forbidden": true },
+        "scaffold_artifacts": ["mcp_client_registry.json", "mcp_tool_policy_interceptor.rego", "mcp_stateless_adapter.py"]
+      },
+      "a2a_binding": {
+        "applies_when": "COMP_12_MULTI_AGENT.active == true",
+        "specification": "A2A v1.0.0",
+        "transport_bindings": ["JSON-RPC 2.0 over HTTPS", "SSE for streaming"],
+        "discovery_contract": { "endpoint": "/.well-known/agent.json", "required_card_fields": ["name", "version", "url", "capabilities", "skills", "authentication", "defaultInputModes", "defaultOutputModes"], "jws_signing_required": true, "security_scheme_declaration_required": true },
+        "delegation_provenance_contract": {
+          "applies_to": ["A2A_TASK", "MCP_TOOL_CALL"],
+          "required_provenance_fields": ["orchestrator_identity", "delegated_scope", "authority_utilisation_at_transmission", "parent_capability_id", "signed_human_authorization_root", "attenuation_proof"],
+          "invariant": "Scope attenuates at every hop; no widening.",
+          "evidence_output": "append-only delegation_chain.jsonl with per-hop signature"
+        },
+        "scaffold_artifacts": ["agent_card.json", "agent_card_verifier.py", "a2a_task_router.py", "a2a_delegation_chain_logger.py"]
+      },
+      "otel_binding": {
+        "applies_when": "COMP_10_LOGGING.active == true",
+        "specification": "OTel GenAI semconv v1.42.0+",
+        "instrumentation_spans": [
+          { "span_name": "invoke_agent", "kind": "SERVER", "required_attrs": ["gen_ai.operation.name", "gen_ai.agent.name", "gen_ai.agent.id", "gen_ai.conversation.id"] },
+          { "span_name": "invoke_workflow", "kind": "INTERNAL", "required_attrs": ["gen_ai.workflow.name", "gen_ai.conversation.id"] },
+          { "span_name": "chat", "kind": "CLIENT", "required_attrs": ["gen_ai.provider.name", "gen_ai.request.model", "gen_ai.usage.input_tokens", "gen_ai.usage.output_tokens", "gen_ai.usage.reasoning.output_tokens"] },
+          { "span_name": "execute_tool", "kind": "INTERNAL", "required_attrs": ["gen_ai.tool.name", "gen_ai.tool.call.id", "mcp.server.name", "redressability.reversibility_class"] },
+          { "span_name": "guardrail_evaluation", "kind": "INTERNAL", "required_attrs": ["guardrail.stage", "guardrail.verdict", "guardrail.latency_ms", "policy.id"] },
+          { "span_name": "containment_transition", "kind": "INTERNAL", "required_attrs": ["containment.from_level", "containment.to_level", "containment.reason"] }
+        ],
+        "scaffold_artifacts": ["otel_genai_instrumentation.py", "otel-collector-config.yaml", "otel_redaction_processor.yaml"]
+      }
+    },
+    "identity_binding": {
+      "spiffe_spire": {
+        "required_when": "COMP_03_TOOL_USE.active == true OR COMP_12_MULTI_AGENT.active == true",
+        "contract": { "distinct_spiffe_id_per_agent": true, "x509_svid_mtls_required": true, "svid_ttl_max_seconds": 3600, "node_attestation_required": true }
+      },
+      "oauth_delegation": {
+        "required_when": "COMP_03_TOOL_USE.active == true",
+        "contract": { "rfc8693_on_behalf_of": true, "rfc8707_audience_restriction": true, "rfc9207_issuer_validation": true, "scope_narrowing_mandatory": true, "token_lifetime_max_seconds": 300, "token_binding_dpop_or_mtls_preferred": true, "delegation_chain_splicing_guard": "Reject mismatched subject/actor tokens from different contexts." }
+      },
+      "supply_chain_attestation": {
+        "required_when": "always == true",
+        "contract": { "slsa_level_minimum": 3, "sbom_format": "CycloneDX 1.5", "signature_verification": "Cosign keyless" }
+      }
+    },
+    "owasp_agentic_security_injections": [
+      { "owasp_id": "ASI01", "vulnerability": "Agent Goal Hijack", "trigger_condition": "always == true", "injected_controls": ["Sign system prompt and initial goal hash; verify before privileged actions.", "Quarantine external RAG chunks and MCP outputs in XML/data-quarantine tags.", "Secondary intent-drift classifier before privileged actions.", "Emit ASI01 event with goal_hash, proposed_action, drift_score."], "evidence_outputs": ["signed_goal_hash.json", "asi01_drift_events.jsonl"] },
+      { "owasp_id": "ASI02", "vulnerability": "Tool Misuse and Exploitation", "trigger_condition": "COMP_03_TOOL_USE.active == true", "injected_controls": ["Strict JSON Schema parameter validation.", "Explicit per-agent MCP tool allowlist.", "HITL gate for state-mutating operations unless bounded autonomy explicitly permits.", "Resource indicator audience check.", "Origin header validation on remote MCP."], "evidence_outputs": ["tool_allowlist.json", "hitl_approval_log.jsonl"] },
+      { "owasp_id": "ASI03", "vulnerability": "Identity and Privilege Abuse", "trigger_condition": "COMP_03_TOOL_USE.active == true OR COMP_12_MULTI_AGENT.active == true", "injected_controls": ["Distinct SPIFFE IDs; static API keys forbidden.", "OAuth OBO token exchange with narrowed scope and audience.", "RFC 8707 resource indicators + RFC 9207 issuer validation.", "Automatic SVID rotation; revoke on containment L4."], "evidence_outputs": ["spiffe_identity_map.json", "obo_token_exchange_log.jsonl"] },
+      { "owasp_id": "ASI04", "vulnerability": "Agentic Supply Chain Vulnerabilities", "trigger_condition": "always == true", "injected_controls": ["SHA-256 digest pinning for all MCP images and dependencies.", "JWS verification on external A2A cards and MCP manifests.", "CI/CD rejection of unsigned/unpinned dependencies.", "SLSA Level 3+ build provenance attestation.", "CycloneDX SBOM generation and vulnerability scanning."], "evidence_outputs": ["dependency_sbom.json", "signature_verification_report.json", "slsa_attestation.json"] },
+      { "owasp_id": "ASI05", "vulnerability": "Unexpected Code Execution (RCE)", "trigger_condition": "requires_sandboxed_code_execution == true", "injected_controls": ["Ephemeral gVisor / Firecracker / E2B sandboxes.", "No outbound internet; read-only root FS; 10s CPU timeout.", "Sanitize generated outputs before rendering."], "evidence_outputs": ["sandbox_execution_log.jsonl", "sandbox_egress_deny_log.jsonl"] },
+      { "owasp_id": "ASI06", "vulnerability": "Memory & Context Poisoning", "trigger_condition": "COMP_01_MEMORY.active == true OR COMP_02_KNOWLEDGE_BASE.active == true", "injected_controls": ["Provenance tagging (source, timestamp, trust_tier, w3c_prov_o_entity_id) on every record.", "Reject upserts lacking provenance or with UNTRUSTED_EXTERNAL trust tier.", "Injection scan before vector indexing."], "evidence_outputs": ["memory_provenance_store.jsonl", "asi06_rejected_upserts.jsonl"] },
+      { "owasp_id": "ASI07", "vulnerability": "Insecure Inter-Agent Communication", "trigger_condition": "COMP_12_MULTI_AGENT.active == true", "injected_controls": ["mTLS via SPIFFE X.509-SVIDs.", "Pydantic schema validation on inter-agent messages.", "JWS Agent Card verification before delegation.", "Immutable delegation_chain logging with attenuation proof."], "evidence_outputs": ["a2a_mtls_handshake_log.jsonl", "delegation_chain.jsonl"] },
+      { "owasp_id": "ASI08", "vulnerability": "Cascading Failures", "trigger_condition": "COMP_05_EXECUTION_LOOP.active == true", "injected_controls": ["Circuit breakers, exponential backoff with jitter, hard FinOps caps.", "Pre-action forecast rejects over-budget actions.", "Automatic containment escalation on error thresholds."], "evidence_outputs": ["circuit_breaker_events.jsonl", "finops_budget_ledger.jsonl"] },
+      { "owasp_id": "ASI09", "vulnerability": "Human-Agent Trust Exploitation", "trigger_condition": "effective_autonomy_level IN ['L1','L2']", "injected_controls": ["HITL UI exposes citations, confidence, impact summary, reversibility_status.", "Policy justification and diff preview when required.", "Oversight fatigue guard batches non-urgent approvals."], "evidence_outputs": ["hitl_ui_context_snapshot.json", "oversight_fatigue_events.jsonl"] },
+      { "owasp_id": "ASI10", "vulnerability": "Rogue Agents", "trigger_condition": "effective_autonomy_level == 'L3_BOUNDED_AUTONOMOUS'", "injected_controls": ["Out-of-band behavioral watchdog on tool-call velocity, scope drift, cost velocity.", "Cryptographic kill-switch revoking SPIFFE ID.", "Containment ladder L0–L5, fail-closed default, signed recovery.", "Kill switch is defense-in-depth; authorization broker confines reachable actions."], "evidence_outputs": ["watchdog_anomaly_events.jsonl", "kill_switch_activation_record.json"] }
+    ]
+  },
+
+  "phase_4_tech_stack_and_iac_synthesis": {
+    "description": "Scores candidates against topology, SLA, compliance, FinOps, and sustainability envelopes; synthesizes IaC manifests.",
+    "type": "object", "additionalProperties": false,
+    "scoring_formula": {
+      "expression": "FinalScore = (BaseCapabilityScore * 0.30) + (TopologyComplianceFit * 0.25) + (LatencySlaFit * 0.15) + (CostEfficiencyFit * 0.10) + (SustainabilityScore * 0.20)",
+      "disqualification": "Any locked_constraint, topology, FinOps envelope, or environmental impact violation → FinalScore = 0.0",
+      "tie_breaker": "candidate_id lexicographic ascending",
+      "arithmetic": "fixed-point decimal, 4 places, ROUND_HALF_UP"
+    },
+    "candidate_catalog": {
+      "orchestration_frameworks": [
+        { "id": "ORCH_LANGGRAPH", "name": "LangGraph", "supports_components": ["COMP_04", "COMP_05", "COMP_08", "COMP_12"], "supported_topologies": ["serverless_cloud", "vpc_private_cloud", "on_prem_airgapped", "hybrid_edge_cloud"], "self_hostable": true, "base_score": 0.96, "deterministic_dag_native": true },
+        { "id": "ORCH_CREWAI", "name": "CrewAI", "supports_components": ["COMP_04", "COMP_08", "COMP_12"], "supported_topologies": ["serverless_cloud", "vpc_private_cloud", "on_prem_airgapped"], "self_hostable": true, "base_score": 0.91 },
+        { "id": "ORCH_AUTOGEN", "name": "Microsoft AutoGen / AG2", "supports_components": ["COMP_03", "COMP_05", "COMP_08", "COMP_12"], "supported_topologies": ["serverless_cloud", "vpc_private_cloud", "on_prem_airgapped"], "self_hostable": true, "base_score": 0.90 },
+        { "id": "ORCH_N8N", "name": "n8n Self-Hosted / Cloud", "supports_components": ["COMP_03", "COMP_05"], "supported_topologies": ["serverless_cloud", "vpc_private_cloud", "on_prem_airgapped"], "self_hostable": true, "base_score": 0.87 }
+      ],
+      "llm_providers_and_models": [
+        { "id": "LLM_CLAUDE_ENTERPRISE", "name": "Anthropic Claude via Bedrock/Vertex/API", "component": "COMP_07", "supported_topologies": ["serverless_cloud", "vpc_private_cloud"], "zero_data_retention_available": true, "avg_ttft_ms": 450, "base_score": 0.96 },
+        { "id": "LLM_OPENAI_ENTERPRISE", "name": "OpenAI GPT / Reasoning via Azure/Enterprise", "component": "COMP_07", "supported_topologies": ["serverless_cloud", "vpc_private_cloud"], "zero_data_retention_available": true, "avg_ttft_ms": 400, "base_score": 0.95 },
+        { "id": "LLM_GEMINI_VERTEX", "name": "Google Gemini via Vertex AI", "component": "COMP_07", "supported_topologies": ["serverless_cloud", "vpc_private_cloud"], "zero_data_retention_available": true, "avg_ttft_ms": 420, "base_score": 0.95 },
+        { "id": "LLM_SOVEREIGN_VLLM", "name": "Mistral/Llama/Qwen via vLLM", "component": "COMP_07", "supported_topologies": ["vpc_private_cloud", "on_prem_airgapped", "hybrid_edge_cloud"], "zero_data_retention_available": true, "avg_ttft_ms": 220, "base_score": 0.91 }
+      ],
+      "memory_and_knowledge_stores": [
+        { "id": "DB_WEAVIATE", "name": "Weaviate (Hybrid Vector + Multi-Tenant RBAC)", "components": ["COMP_01", "COMP_02"], "supported_topologies": ["serverless_cloud", "vpc_private_cloud", "on_prem_airgapped"], "provenance_metadata_native": true, "base_score": 0.95 },
+        { "id": "DB_NEO4J_GRAPHRAG", "name": "Neo4j GraphRAG", "components": ["COMP_02"], "supported_topologies": ["serverless_cloud", "vpc_private_cloud", "on_prem_airgapped"], "base_score": 0.96 },
+        { "id": "DB_REDIS_STACK", "name": "Redis Enterprise / Stack", "components": ["COMP_01", "COMP_02"], "supported_topologies": ["serverless_cloud", "vpc_private_cloud", "on_prem_airgapped"], "sub_50ms_latency": true, "base_score": 0.93 },
+        { "id": "DB_PINECONE", "name": "Pinecone Serverless", "components": ["COMP_02"], "supported_topologies": ["serverless_cloud"], "base_score": 0.91 },
+        { "id": "DB_CHROMA_FAISS", "name": "ChromaDB / FAISS Embedded", "components": ["COMP_01", "COMP_02"], "supported_topologies": ["on_prem_airgapped", "hybrid_edge_cloud", "serverless_cloud"], "base_score": 0.85 }
+      ],
+      "guardrails_observability_eval": [
+        { "id": "SEC_NEMO_PRESIDIO", "name": "NeMo Guardrails + Presidio", "components": ["COMP_09"], "supported_topologies": ["serverless_cloud", "vpc_private_cloud", "on_prem_airgapped"], "pii_redaction_certified": true, "base_score": 0.96 },
+        { "id": "SEC_GUARDRAILS_AI", "name": "Guardrails AI + Pydantic", "components": ["COMP_09"], "supported_topologies": ["serverless_cloud", "vpc_private_cloud", "on_prem_airgapped"], "base_score": 0.92 },
+        { "id": "OBS_LANGFUSE_OTEL", "name": "Langfuse + OTel Collector", "components": ["COMP_10"], "supported_topologies": ["serverless_cloud", "vpc_private_cloud", "on_prem_airgapped"], "genai_semconv_compliant": true, "base_score": 0.96 },
+        { "id": "OBS_LANGSMITH", "name": "LangSmith Enterprise", "components": ["COMP_10"], "supported_topologies": ["serverless_cloud", "vpc_private_cloud"], "base_score": 0.94 },
+        { "id": "EVAL_RAGAS_PROMPTFOO", "name": "Ragas + Promptfoo", "components": ["COMP_11"], "supported_topologies": ["serverless_cloud", "vpc_private_cloud", "on_prem_airgapped"], "asi01_asi10_test_packs": true, "base_score": 0.96 }
+      ],
+      "data_lineage_and_provenance": [
+        { "id": "LINEAGE_OPENLINEAGE", "name": "OpenLineage + Marquez", "components": ["COMP_13"], "supported_topologies": ["serverless_cloud", "vpc_private_cloud", "on_prem_airgapped"], "w3c_prov_o_compliant": true, "base_score": 0.95 }
+      ],
+      "policy_engines": [
+        { "id": "POLICY_OPA_REGO", "name": "Open Policy Agent + Rego", "components": ["COMP_05", "COMP_09"], "supported_topologies": ["serverless_cloud", "vpc_private_cloud", "on_prem_airgapped", "hybrid_edge_cloud"], "ci_cd_conformance_testing": true, "base_score": 0.97 }
+      ]
+    },
+    "iac_and_scaffold_targets": [
+      "terraform/main.tf",
+      "helm/agent-deployment/values.yaml",
+      "src/agent_graph.py",
+      "src/mcp_security_gateway.py",
+      "src/a2a_task_router.py",
+      "src/guardrails_config.rego",
+      "policies/agent_guardrails.rego",
+      "policies/containment_escalation.rego",
+      "policies/finops_budget.rego",
+      "policies/delegation_attenuation.rego",
+      "policies/sustainability_guardrails.rego",
+      "tests/promptfoo_redteam.yaml",
+      "tests/opa_conformance_tests.rego",
+      "evidence/audit_trail_schema.json",
+      "evidence/redress_trace_schema.json",
+      "evidence/delegation_chain_schema.json",
+      "evidence/compliance_artifact_index.json",
+      "evidence/conformance_metric_registry.json",
+      "evidence/sustainability_audit.json"
+    ]
+  },
+
+  "phase_5_policy_evidence_and_continuous_conformity_emission": {
+    "description": "Emits executable Rego bundles, evidence contracts, continuous conformity contracts, and standards harmonization mappings.",
+    "type": "object", "additionalProperties": false,
+    "policy_artifacts": {
+      "format": "OPA/Rego bundles with unit tests",
+      "required_bundles": [
+        { "bundle_id": "BUNDLE_GUARDRAILS", "target_components": ["COMP_09"], "rules": ["ingress_pii_redaction", "prompt_injection_deny", "egress_faithfulness_gate", "output_schema_validation"], "test_file": "tests/opa_conformance_tests.rego" },
+        { "bundle_id": "BUNDLE_CONTAINMENT", "target_components": ["COMP_05"], "rules": ["containment_level_transition", "fail_closed_on_missing_telemetry", "kill_switch_recovery_authorization"], "test_file": "tests/opa_conformance_tests.rego" },
+        { "bundle_id": "BUNDLE_FINOPS", "target_components": ["COMP_05", "COMP_07", "COMP_03"], "rules": ["pre_action_budget_forecast", "cost_cap_termination", "token_quota_enforcement"], "test_file": "tests/opa_conformance_tests.rego" },
+        { "bundle_id": "BUNDLE_DELEGATION", "target_components": ["COMP_12"], "rules": ["delegation_depth_limit", "cross_tenant_deny", "agent_card_signature_required", "scope_attenuation_mandatory"], "test_file": "tests/opa_conformance_tests.rego" },
+        { "bundle_id": "BUNDLE_REVERSIBILITY", "target_components": ["COMP_03", "COMP_05"], "rules": ["irreversible_requires_remedy_plan", "rollback_handle_required_for_reversible", "redressability_dimensions_complete_for_tier1"], "test_file": "tests/opa_conformance_tests.rego" },
+        { "bundle_id": "BUNDLE_SUSTAINABILITY", "target_components": ["COMP_05", "COMP_07", "COMP_11"], "rules": ["carbon_budget_enforcement", "energy_efficiency_routing", "sustainability_audit_logging"], "test_file": "tests/opa_conformance_tests.rego" }
+      ]
+    },
+    "evidence_contract": {
+      "audit_event_schema": {
+        "required_fields": ["event_id", "timestamp", "event_type", "risk_tier", "effective_autonomy_level", "component_id", "actor_identity", "policy_id", "decision", "prev_event_hash", "signature", "compliance_assertion_id"],
+        "event_types": ["GOAL_SIGNED", "TOOL_CALL", "HITL_APPROVAL", "HITL_REJECTION", "CONTAINMENT_TRANSITION", "KILL_SWITCH", "POLICY_EXCEPTION", "MEMORY_UPSERT", "MEMORY_DELETE", "A2A_DELEGATION", "COST_LEDGER_ENTRY", "CONFORMANCE_DRIFT", "REDRESS_ACTION_RECORDED", "REMEDY_APPLIED", "CARBON_BUDGET_WARNING"],
+        "retention_days": "inherited from locked_constraints.audit_retention_days",
+        "export_formats": ["JSONL", "Parquet", "detached JWS envelope"]
+      },
+      "compliance_artifact_index": {
+        "description": "Maps every required artifact to phase/component, enabling auditors to trace control → evidence.",
+        "example_entry": {
+          "artifact_id": "AG_GV2_DELEGATION_ACCOUNTABILITY_RECORD",
+          "framework": "NIST_AGENTIC_PROFILE",
+          "control": "AG-GV.2",
+          "produced_by": "COMP_12_MULTI_AGENT.agent_accountability_register",
+          "evidence_file": "evidence/delegation_chain.jsonl",
+          "verification_command": "python -m evidence.verify --artifact AG_GV2_DELEGATION_ACCOUNTABILITY_RECORD"
+        }
+      }
+    },
+    "continuous_compliance_contract": {
+      "description": "Replaces static evidence export with CABCA-aligned continuous monitoring. ETSI TS 104 008 operationalises regulatory requirements into measurable metrics and machine-readable specifications across the lifecycle.",
+      "required": ["metric_registry", "conformance_heartbeat", "post_market_monitoring_plan"],
+      "properties": {
+        "metric_registry": {
+          "entry_schema": {
+            "control_id": "string",
+            "metric_name": "string",
+            "measurement_method": { "enum": ["OTEL_SPAN_ATTRIBUTE", "LOG_PATTERN", "POLICY_EVALUATION_RESULT", "SAMPLED_HUMAN_AUDIT", "REDRESS_TRACE_COMPLETENESS", "CARBON_METERING"] },
+            "threshold": "object",
+            "cadence_seconds": "integer",
+            "on_breach_action": { "enum": ["ALERT", "CONTAINMENT_RAISE_L1", "CONTAINMENT_RAISE_L2", "KILL_SWITCH", "REGULATORY_REPORT"] }
+          }
+        },
+        "conformance_heartbeat": {
+          "frequency_seconds_max": 300,
+          "assertion": "deployed_configuration_hash == compiled_blueprint_locked_constraints_hash",
+          "on_drift": "EMIT CONFORMANCE_DRIFT AND RAISE CONTAINMENT TO L2_RESTRICT_TOOLS MINIMUM"
+        },
+        "post_market_monitoring_plan": {
+          "required_for": "EU_AI_ACT_ANNEX_III",
+          "probe_types": ["AUTOMATED_METRIC_PROBE", "ADVERSARIAL_INPUT_PROBE", "DRIFT_DETECTION_PROBE", "DELEGATION_CHAIN_INTEGRITY_PROBE", "ENVIRONMENTAL_DRIFT_PROBE"],
+          "reporting_cadence_days": 30,
+          "annex_iv_reference": "Plan is part of technical documentation per Art. 72(3)."
+        }
+      }
+    },
+    "standards_harmonization": {
+      "description": "Maps compiled artifacts to international standards for cross-jurisdictional mutual recognition.",
+      "mappings": [
+        { "artifact": "agent_accountability_register", "satisfies": ["NIST_AGENTIC_PROFILE_AG_GV3", "NIST_AGENTIC_PROFILE_AG_GV2", "ISO_42001_DELEGATION_GOVERNANCE"] },
+        { "artifact": "delegation_provenance_contract", "satisfies": ["NIST_AGENTIC_PROFILE_AG_GV2", "OAUTH_DELEGATION_CHAINING_ATTENUATION"] },
+        { "artifact": "continuous_compliance_contract", "satisfies": ["ETSI_TS_104_008_CABCA", "EU_AI_ACT_ART_72"] },
+        { "artifact": "assurance_contract", "satisfies": ["NIST_AI_RMF_MEASURE_2_6", "ISO_42001_CLAUSE_8"] },
+        { "artifact": "reversibility_profile", "satisfies": ["AAAI_AIES_REDRESSABILITY_EIGHT_DIMENSIONS", "EU_AI_ACT_ART_14"] },
+        { "artifact": "capability_permission_gap", "satisfies": ["NIST_AGENTIC_PROFILE_OVERSIGHT_BOUNDARY", "OWASP_LEAST_AGENCY"] },
+        { "artifact": "non_delegable_decision_classes", "satisfies": ["ISO_42001_NON_DELEGABLE_AUTHORITY", "EU_AI_ACT_ART_14_HUMAN_OVERSIGHT"] },
+        { "artifact": "tool_risk_inventory", "satisfies": ["NIST_AGENTIC_PROFILE_AG_MP1"] },
+        { "artifact": "action_consequence_map", "satisfies": ["NIST_AGENTIC_PROFILE_AG_MP2"] },
+        { "artifact": "sustainability_audit", "satisfies": ["ISO_42001_ENVIRONMENTAL_IMPACT", "EU_AI_ACT_SUSTAINABILITY_DISCLOSURE"] }
+      ],
+      "conformance_test_suite": "tests/global_standard_conformance.rego"
+    },
+    "change_management": {
+      "schema_versioning": {
+        "current_version": "6.0.0",
+        "migration_contract": "Breaking changes provide v(n-1)→v(n) migration script; unsupported versions rejected.",
+        "backward_compatible_window": "2 major versions"
+      },
+      "regulatory_change_watch": {
+        "monitored_frameworks": ["EU_AI_ACT", "NIST_AI_RMF", "NIST_AGENTIC_PROFILE", "ISO_42001", "OWASP_AGENTIC_TOP10", "MCP_SPEC", "A2A_SPEC", "ETSI_CABCA", "OAUTH_DELEGATION_CHAINING", "W3C_PROV_O"],
+        "on_new_version": "Emit REGULATORY_DRIFT_WARNING; require explicit regulatory_version_pin update before recompiling."
+      }
+    },
+    "output_manifest": {
+      "compiled_blueprint_id": "string",
+      "engine_version": "6.0.0-global",
+      "regulatory_version_pin": "object",
+      "replay_fingerprint": "string (SHA-256)",
+      "risk_classification_tier": { "$ref": "#/$defs/risk_tier_enum" },
+      "effective_autonomy_level": { "$ref": "#/$defs/autonomy_level_enum" },
+      "autonomy_downgrade_reasons": "array",
+      "capability_permission_gap": "object",
+      "non_delegable_decision_classes": "array",
+      "locked_compliance_controls": "object",
+      "topologically_sorted_components": "array",
+      "component_runtime_policies": "object",
+      "component_finops_envelopes": "object",
+      "component_reversibility_profiles": "object",
+      "bound_protocols": { "mcp_servers": "array", "a2a_agent_cards": "array", "otel_exporters": "array" },
+      "identity_bindings": { "spiffe_identity_map": "object", "oauth_obo_contract": "object", "supply_chain_attestation": "object" },
+      "agent_accountability_register": "object",
+      "delegation_provenance_contract": "object",
+      "injected_owasp_mitigations": "array",
+      "containment_policy": "object",
+      "assurance_contracts": "object",
+      "selected_tech_stack": {
+        "orchestrator": "string", "primary_llm": "string", "fallback_llm": "string",
+        "short_term_memory": "string", "long_term_memory": "string", "knowledge_base": "string",
+        "guardrails": "string", "policy_engine": "string", "observability": "string", "evaluation_suite": "string", "data_lineage": "string"
+      },
+      "required_compliance_artifacts": {
+        "iso_42001": ["AI_RISK_ASSESSMENT", "AI_IMPACT_ASSESSMENT", "STATEMENT_OF_APPLICABILITY", "DELEGATION_GOVERNANCE_RECORD", "ENVIRONMENTAL_IMPACT_ASSESSMENT"],
+        "eu_ai_act_annex_iii": ["ANNEX_IV_TECHNICAL_DOCUMENTATION", "CONFORMITY_ASSESSMENT_RECORD", "POST_MARKET_MONITORING_PLAN_ART72"],
+        "nist_agentic_profile": ["AUTONOMY_TIER_CLASSIFICATION", "TOOL_USE_RISK_INVENTORY_AG_MP1", "ACTION_CONSEQUENCE_MAP_AG_MP2", "DELEGATION_ACCOUNTABILITY_RECORD_AG_GV2", "AGENT_ACCOUNTABILITY_REGISTER"],
+        "etsi_cabca": ["CONFORMANCE_METRIC_REGISTRY", "CONFORMANCE_HEARTBEAT_SPEC"]
+      },
+      "continuous_compliance_contract": "object",
+      "standards_harmonization": "object",
+      "iac_and_scaffold_targets": "array"
+    }
+  },
+
+  "change_log": {
+    "from": "5.0.0-enterprise",
+    "to": "6.0.0-global",
+    "changes": [
+      { "id": "G-01", "layer": "Phase 1", "addition": "capability_permission_gap (ACL vs AAL with accountable officer justification and revocation triggers)", "basis": "NIST Agentic Profile oversight boundary; OWASP Least-Agency" },
+      { "id": "G-02", "layer": "Phase 1", "addition": "environmental_impact SLA constraints", "basis": "ISO/IEC 42001 and EU AI Act sustainability disclosures" },
+      { "id": "G-03", "layer": "Phase 1", "addition": "non_delegable_decision_classes with hard reject", "basis": "ISO/IEC 42001 non-delegable authority" },
+      { "id": "G-04", "layer": "Phase 1", "addition": "TIER_1/2 require NIST AG-GV.2/AG-GV.3, AG-MP.1/AG-MP.2 artifacts; TIER_1 requires ETSI CABCA and Art. 72 plan", "basis": "NIST Agentic Profile; ETSI TS 104 008; EU AI Act Art. 72" },
+      { "id": "G-05", "layer": "Phase 2", "addition": "reversibility_profile with eight redressability dimensions (detectability, traceability, contestability, reversibility, remedy, recurrence_prevention, burden_allocation, value_chain_assignability)", "basis": "AAAI/ACM AIES 2026 redressability framework" },
+      { "id": "G-06", "layer": "Phase 2", "addition": "COMP_13_DATA_LINEAGE_AND_PROVENANCE enforcing W3C PROV-O and GDPR Art. 17 cryptographic erasure", "basis": "EU AI Act data governance requirements" },
+      { "id": "G-07", "layer": "Phase 2", "addition": "IRREVERSIBLE_ACTIONS added to mandatory HITL gates for TIER_1/2/3", "basis": "Redressability duties; reversibility as safety property" },
+      { "id": "G-08", "layer": "Phase 3", "addition": "agent_accountability_register with business/technical owner, lineage root, revocation endpoint", "basis": "NIST Agentic Profile AG-GV.3" },
+      { "id": "G-09", "layer": "Phase 3", "addition": "delegation_provenance_contract with attenuation invariant and chain-splicing guard", "basis": "OAuth Delegation Chaining draft" },
+      { "id": "G-10", "layer": "Phase 3", "addition": "assurance_contract (DYNAMIC_PROBABILISTIC / DTMC / PAC bounds)", "basis": "Pro2Guard proactive runtime enforcement" },
+      { "id": "G-11", "layer": "Phase 3", "addition": "supply_chain_attestation requiring SLSA Level 3+ and CycloneDX SBOM", "basis": "OWASP ASI04 Agentic Supply Chain Vulnerabilities" },
+      { "id": "G-12", "layer": "Phase 4", "addition": "SustainabilityScore (20% weight) in scoring formula and OpenLineage candidate catalog", "basis": "EU AI Act environmental compliance" },
+      { "id": "G-13", "layer": "Phase 5", "addition": "continuous_compliance_contract expanded with environmental_drift_probe and sustainability metrics", "basis": "ETSI CABCA; ISO/IEC 42001" },
+      { "id": "G-14", "layer": "Phase 5", "addition": "standards_harmonization mapping every artifact to NIST/ISO/ETSI/EU/OAuth clauses", "basis": "Cross-jurisdictional mutual recognition requirement" },
+      { "id": "G-15", "layer": "Metadata", "addition": "global_conformance_statement disclaiming universal lawfulness and preserving non-delegable human legal review", "basis": "Governance honesty: a schema cannot substitute for jurisdiction-specific legal judgment" },
+      { "id": "G-16", "layer": "Schema", "addition": "Strict Draft 2020-12 compliance with $defs, additionalProperties: false, and explicit type declarations", "basis": "Deterministic policy engine validation requirements" }
+    ],
+    "determinism_guarantees_preserved": [
+      "Effective autonomy never above requested; L4 always downgraded.",
+      "All rules use effective_autonomy_level, never requested.",
+      "Stable topological tie-breaking and fixed-point scoring.",
+      "Conflict rules in declared order; every fired conflict recorded.",
+      "Missing containment telemetry → L4 kill switch, not 'no evidence'.",
+      "Replay fingerprint enables audit of input→output determinism."
+    ]
+  }
+}
