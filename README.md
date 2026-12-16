@@ -17,3 +17,6 @@ System Integration	Entry #44 — the full end-to-end reference architecture tyin
 Todo
 1. Include comparative examples of FAISS vs TurboVector/TurboQuant (Google's paper April 2025)
 2. GeoAI demos to be validated and enhanced. i think it better to publish in a separate repo due to size
+
+
+RDMA (Remote Direct Memory Access ) - 4 Macs to make them work as a single machine for llms
